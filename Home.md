@@ -1,4 +1,7 @@
-Welcome to the flask-aws-template wiki!
+# Introduction
+Welcome to the flask-aws-template wiki! This wiki describes the Flask application contained in this repo. It aims to:
+1. provide enough information such that you can run this application locally and via a cloud provider such as AWS
+2. help you extend it further for your own use
 
 This wiki describes the Flask application. It covers:
 * the [structure](Structure-of-the-Flask-application) of the Flask application
