@@ -13,7 +13,7 @@ The Flask application follows much of the best practice outlined in many places 
 
 The application uses the [config.py](../config.py) to hold the application's configuration. As can be seen, you can define different values for whether you want the application to be run in development, testing, staging, or production.
 
-To define which configuration is to be used, the environment variable `FLASK_CONFIG` is used. This must be set to one of `development`, `testing`, `stsaging`, `production`.
+To define which configuration is to be used, the environment variable `FLASK_CONFIG` is used. This must be set to one of `development`, `testing`, `staging`, `production`.
 
 The use of this configuration file enables you to change the configuration for each environment. For example, you may want to debug when running in development or testing but not in production. It also allows you to configure different databases to be used for each environment. This file makes it easy to make changes for each environment.
 
