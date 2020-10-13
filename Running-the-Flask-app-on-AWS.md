@@ -1,17 +1,17 @@
 # Running the app on AWS
 
 There are a few steps to perform to run the Flask application on the AWS Elastic Beanstalk PaaS offering:
-1. Register for an AWS account and install some command line tools
-2. Set-up Elastic Beanstalk
-3. Set-up the MySQL RDS Database
-4. Configure Auth0 and Elastic Beanstalk
-5. (Optional) Set-up an S3 bucket for storing Contact Us queries
+1. [Pre-requisites](#step-1-pre-requisites): Register for an AWS account and install some command-line tools
+2. [Set-up](#step-2-set-up-elastic-beanstalk) Elastic Beanstalk
+3. [Set-up](#step-3-set-up-the-database) the MySQL RDS Database
+4. [Configure Auth0](#step-4-configure-the-elastic-beanstalk-environment-to-use-auth0) and Elastic Beanstalk
+5. (Optional) [Set-up an S3 bucket](Use-S3-for-Contact-Us-data) for storing Contact Us queries
 6. (Optional) Set-up an S3 bucket and configure CloudFront to act as a CDN
 7. (Optional) Register a domain name and configure Route 53 to serve your app
 
 It can be run entirely on the AWS free-tier. Remember to terminate resources once you have finished using them. Otherwise, you may go over the Free tier limits and be charged.
 
-## Pre-requisites
+## Step 1: Pre-requisites
 
 Ensure that you have registered for an AWS account and also installed the AWS CLI and the AWS EB CLI. These are command-line tools that help you configure your AWS environments via the command line.  
 
@@ -19,7 +19,7 @@ Ensure that you have registered for an AWS account and also installed the AWS CL
 * Install and configure the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)
 * Install and configure the [EB CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
 
-## Set-up Elastic Beanstalk
+## Step 2: Set-up Elastic Beanstalk
 
 Running the application on Elastic Beanstalk requires the creation of an application and an environment. The Flask application is deployed onto the environment where it is run.
 
@@ -87,11 +87,11 @@ eb open
 
 You should now see the default Flask app running successfully on the CNAME URL 😃 As the necessary environment variables to use Auth0 have not been set-up, you will not be able to login or register a new account just yet.
 
-## Set-up the database
+## Step 3: Set-up the database
 
 Details on setting up the database are described [here](Set-up-RDS-Database-for-use-by-Elastic-Beanstalk)
 
-## Configure the Elastic Beanstalk environment to use Auth0
+## Step 4: Configure the Elastic Beanstalk environment to use Auth0
 
 Ensure the database is set-up first before continuing with this section. This is because some of the user account data is persisted to the database. Setting up the database will ensure this data is not lost each time you restart the environment.
 
