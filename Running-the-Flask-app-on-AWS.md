@@ -111,4 +111,8 @@ eb setenv AUTH0_CLIENT_ID=<YOUR_CLIENT_ID> AUTH0_CLIENT_SECRET=<YOUR_SECRET_ID> 
 This will cause the environment to restart. Now when you view the site via your browser by entering `eb open` on the command line, you will be taken to Auth0 for authentication when you select Log In or Register. The user details such as email address, username and date of last login are persisted to the `User` table in the MySQL database
 
 
+## Recap
 
+Well done! You now have a Flask application running on Elastic Beanstalk connected to a MySQL database within RDS and using an external SaaS service for user authentication.
+
+You can now continue to learn how to use AWS S3 to store the queries raised in the `Contact Us` form on the website.
