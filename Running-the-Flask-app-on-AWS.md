@@ -115,4 +115,4 @@ This will cause the environment to restart. Now when you view the site via your 
 
 Well done! You now have a Flask application running on Elastic Beanstalk connected to a MySQL database within RDS and using an external SaaS service for user authentication.
 
-You can now continue to learn how to use AWS S3 to store the queries raised in the `Contact Us` form on the website.
+You can now continue to learn how to use [AWS S3](Use-S3-for-Contact-Us-data) to store the queries raised in the `Contact Us` form on the website.
