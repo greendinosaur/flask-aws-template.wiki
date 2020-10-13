@@ -94,10 +94,10 @@ Make a note of the `Address` value within the `Endpoint` section near the top of
 
 An Elastic Beanstalk environment variable is used to store the database connection string.
 
-On your local machine, enter
+On your local machine, enter the below replacing `<DATABASE ADDRESS>` with your database address as noted previously.
 
 ```commandline
-eb setenv DEV_DATABASE_URL='mysql+pymysql://flask:helloflask@flask-db.c8ubhlswdscu.us-west-1.rds.amazonaws.com/flaskdev'
+eb setenv DEV_DATABASE_URL='mysql+pymysql://flask:helloflask@<DATABASE ADDRESS>/flaskdev'
 ```
 it will take a few minutes to update the environment. You should see a "Successfully deployed new configuration to environment" message on completion.
 
