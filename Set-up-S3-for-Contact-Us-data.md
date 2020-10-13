@@ -104,3 +104,6 @@ You will see a single JSON file. This contains the details entered in the Contac
 
 ## Secure the bucket
 
+```commandline
+aws s3api put-bucket-acl --bucket flask-template-contact-us --acl private
+```
