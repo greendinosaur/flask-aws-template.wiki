@@ -15,7 +15,7 @@ We will complete these steps via the command line. The AWS CLI must be installed
 
 ## AWS CLI
 
-Ensure the AWS CLI v2 is installed on your local machine as described in these [AWS pages](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html).
+Ensure the AWS CLI v2 is installed and subsequently configured for use on your local machine as described in these [AWS pages](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html).
 
 ## Creation of a security group
 
