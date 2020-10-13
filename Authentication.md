@@ -40,7 +40,7 @@ These are shown on the Auth0 Applications page under Basic Information. With the
 You also need to configure the callback URLs on the configuration page so Auth0 knows where to call back when it successfully authenticates a user to your application.
 
 These callback URLS are set on the Application URIs part of the Basic Information page. Set them as:
-* *Allowed Callback URL* to http://127.0.0.1:5000/callback
+* *Allowed Callback URL* to http://127.0.0.1:5000/auth/callback
 * *Allowed Logout URLS* to http://127.0.0.1:5000/welcome
 * *Allowed Web Origins* to http://localhost:5000
 
@@ -55,7 +55,7 @@ The Auth0 secrets need to be defined as environment variables as follows:
 ```commandline
 export AUTH0_CLIENT_ID=<YOUR_CLIENT_ID>
 export AUTH0_SECRET_ID=<YOUR_SECRET_ID>
-export AUTH0_CLIENT_DOMAIN=<YOUR_DOMAIN>
+export AUTH0_CLIENT_DOMAIN=https://<YOUR_DOMAIN>
 ```
 
 ### Test it out
