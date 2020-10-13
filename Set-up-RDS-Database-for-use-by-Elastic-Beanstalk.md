@@ -24,14 +24,14 @@ VPC Security Groups are used to control the ingress into the database i.e. which
 ### Create the group
 The below command creates the necessary Security Group. It will output the `GroupID` Make a note of this GroupID as you require it later. This GroupID begins with `sg-`
 
-```
-    aws ec2 create-security-group --group-name flask-db-access --description "Provides access to the database"
+```commandline
+aws ec2 create-security-group --group-name flask-db-access --description "Provides access to the database"
 ```
 
 If you now enter the below command, replacing `<security group id>` with the `sg-xxxx` value output by the previous command then you see the full details of this new group
 
-```
-   aws ec2 describe-security-groups --group-ids <security group id> 
+```commandline
+aws ec2 describe-security-groups --group-ids <security group id> 
 ```
 
 ### Provide ingress access to the group
@@ -42,17 +42,17 @@ For your IP address, you can go to a site such as [whatismyipaddress](https://wh
 
 For the EB Security Group then enter:
 
-```
-    aws ec2 describe-security-groups
+```commandline
+aws ec2 describe-security-groups
 ```
 
 to see all of the security groups, including the one just created. Look for the one that has a description of "Security Group for ElasticBeanstalk Environment". Make a note of its GroupID. This will be of the form `sg-xxx`.
 
 Now you have the IP address and the ElasticBeanstalk security group, enter the following two commands ensuring to replace `<SECURITY GROUP ID>` with the GroupID you created earlier, `<YOUR IP ADDRESS>` with your machine's IP address and `<EB SECURITY GROUPID>` with the GroupID you just viewed.
 
-```
-    aws ec2 authorize-security-group-ingress --group-id <SECURITY GROUP ID> --protocol tcp --port 3306 --cidr <YOUR IP ADDRESS>
-    aws ec2 authorize-security-group-ingress --group-id <SECURITY GROUP ID> --protocol tcp --port 3306 --source-group <EB SECURITY GROUPID>
+```commandline
+aws ec2 authorize-security-group-ingress --group-id <SECURITY GROUP ID> --protocol tcp --port 3306 --cidr <YOUR IP ADDRESS>
+aws ec2 authorize-security-group-ingress --group-id <SECURITY GROUP ID> --protocol tcp --port 3306 --source-group <EB SECURITY GROUPID>
 ```
 
 ## Create the RDS database
@@ -63,24 +63,24 @@ The following command will create the database. Replace <SECURITY GROUP ID> with
 
 This database is marked as publicly-accessible so we can access it from our development machine.
 
-```
-   aws rds create-db-instance
-   --db-name flaskdev
-   --db-instance-identifier flask-db
-   --allocated-storage 20
-   --db-instance-class db.t3.small
-   --engine mysql
-   --master-username flask
-   --master-user-password helloflask
-   --vpc-security-group-ids <SECURITY GROUP ID>
-   --engine-version 5.7.31
+```commandline
+aws rds create-db-instance \
+   --db-name flaskdev \
+   --db-instance-identifier flask-db \
+   --allocated-storage 20 \
+   --db-instance-class db.t3.small \
+   --engine mysql \
+   --master-username flask \
+   --master-user-password helloflask \
+   --vpc-security-group-ids <SECURITY GROUP ID> \
+   --engine-version 5.7.31 \
    --publicly-accessible
 ```
 
 You can execute the command
 
-```
-    aws rds-describe-db-instances
+```commandline
+aws rds-describe-db-instances
 ```
 
 to see further information about the new database environment and database. It takes a while to initialise. You can see the Status progress if you execute this command repeatedly for a few minutes or so.
@@ -96,21 +96,21 @@ An Elastic Beanstalk environment variable is used to store the database connecti
 
 On your local machine, enter
 
-```
-    eb setenv DEV_DATABASE_URL='mysql+pymysql://flask:helloflask@flask-db.c8ubhlswdscu.us-west-1.rds.amazonaws.com/flaskdev'
+```commandline
+eb setenv DEV_DATABASE_URL='mysql+pymysql://flask:helloflask@flask-db.c8ubhlswdscu.us-west-1.rds.amazonaws.com/flaskdev'
 ```
 it will take a few minutes to update the environment. You should see a "Successfully deployed new configuration to environment" message on completion.
 
 Now check the status of the environment. It should show a Health value of green
 
-```
-    eb status
+```commandline
+eb status
 ```
 
 Let's look at the website and check it is working
 
-```
-    eb open
+```commandline
+eb open
 ```
 
 You should see the home screen 😄
