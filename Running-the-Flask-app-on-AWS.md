@@ -97,27 +97,5 @@ eb deploy
 
 ## Set-up the database
 
-Now you need to create a database. I recommend you do this separately and not as part of the Elastic Beanstalk environment. It's a more realistic scenario to have a separate database especially if you're running the application in Production. This [article](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-rds.html) has information on RDS databases and Elastic Beankstalk.
-
-To create the database, go to the RDS services. You can then create a database.
-
-This application has been tested with a MySQL database v5.7.x.
-
-When setting up the database:
-1. Choose Standard Create
-2. Choose MySQL 5.7.31
-3. In Templates, Choose the Free Tier so it won't cost you anything
-4. Set DB Instance Identifier to my-flask-db
-5. In credentials, set the master username to Flask and set the password to something you will remember
-6. In additional connectivity configuration, set Public Access to Yes. This will enable you to connect to the database from your local machine.
-7. In additional configuration, set the Initial database name to flask-example
-8. You can leave all options at their default values.
-
-Once the database is created, you need to configure security groups so Elastic Beanstalk can access the database as well as your local machine.
-
-### Set-up database security groups
-
-Follow the guidance on this [AWS page](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/rds-external-defaultvpc.html) to modify the inbound rules on your RDS instance's security group.
-
-You should also add the IP address of your local machine to this security group and enable All traffic. This will allow you to connect to the database directly. This is useful to query the database and to run database migrations via the Flask-Migrate utility.
+Details on setting up the database are described [here](Set-up-RDS-Database-for-use-by-Elastic-Beanstalk)
 
