@@ -97,8 +97,8 @@ Ensure the database is set-up first before continuing with this section. This is
 Follow the guidance inside the [Introduction to Auth0](authentication.md) to create an Auth0 account. 
 
 When you configure your application on the Auth0 website, make sure you add the CNAME of your Elastic Beanstalk environment to the callback URLs. You can do this in addition to the 127.0.0.1 as multiple callback domains are allowed. Add:
-1. `<YOUR CNAME>/auth/callback` to Allowed Callback URLs e.g. `http://my-flask-aws-template.us-west-1.elasticbeanstalk.com/callback`
-2. `<YOUR NAME>/welcome` to Allowed Logout URLs e.g. `http://my-flask-aws-template.us-west-1.elasticbeanstalk.com/welcome`
+1. `http://<YOUR CNAME>/auth/callback` to Allowed Callback URLs e.g. `http://my-flask-aws-template.us-west-1.elasticbeanstalk.com/callback`
+2. `http://<YOUR NAME>/welcome` to Allowed Logout URLs e.g. `http://my-flask-aws-template.us-west-1.elasticbeanstalk.com/welcome`
 
 Make a note of the Auth0 Client ID, Client Secret and Client Domain values.
 
