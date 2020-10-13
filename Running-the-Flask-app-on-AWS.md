@@ -5,8 +5,9 @@ There are a few steps to perform to run the Flask application on the AWS Elastic
 2. Set-up Elastic Beanstalk
 3. Set-up the MySQL RDS Database
 4. Configure Auth0 and Elastic Beanstalk
-5. (Optional) Set-up a S3 bucket for storing Contact Us queries
-6. (Optional) Set-up a S3 bucket and CloudFront to act as a CDN
+5. (Optional) Set-up an S3 bucket for storing Contact Us queries
+6. (Optional) Set-up an S3 bucket and configure CloudFront to act as a CDN
+7. (Optional) Register a domain name and configure Route 53 to serve your app
 
 It can be run entirely on the AWS free-tier. Remember to terminate resources once you have finished using them. Otherwise, you may go over the Free tier limits and be charged.
 
