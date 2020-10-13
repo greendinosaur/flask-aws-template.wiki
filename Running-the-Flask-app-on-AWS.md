@@ -20,15 +20,13 @@ Ensure that you have registered for an AWS account and also installed the AWS CL
 
 ## Set-up Elastic Beanstalk
 
-You need to register an application on Elastic Beanstalk and create a Python environment.
+Running the application on Elastic Beanstalk requires the creation of an application and an environment. The Flask application is deployed onto the environment where it is run.
 
-To do this:
-* Register for an AWS account if you haven't done so already
-* If you're unfamiliar with Elastic Beanstalk, read the [documentation](https://docs.aws.amazon.com/elastic-beanstalk/index.html)
+Elastic Beanstalk provides many capabilities which makes it easier for you to focus on the core features of your application and less on the runtime environment. For example, it can automatically scale the number of environments if it detects increased load. You can easily deploy blue/green deployments with zero downtime on Elastic Beanstalk. The [AWS documentation](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html) describes all of the capabilities in great detail and is worth a read if you're new to AWS and Elastic Beanstalk.
 
-### Install the EB CLI
+### Pre-requisites
 
-The AWS CLI makes it easy to manage deployments and environment creation via the command line. Follow the [instructions](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install-advanced.html) to install it via pip.
+AS outlined above, ensure that you have an AWS account and have installed the AWS EB CLI
 
 ### Using the EB CLI to create and deploy a new application
 
