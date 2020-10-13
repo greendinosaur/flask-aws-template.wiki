@@ -36,7 +36,7 @@ aws ec2 describe-security-groups --group-ids <security group id>
 
 ### Provide ingress access to the group
 
-Now, we need to provide ingress access to our local machine and the EB Security Group. For this, you will require the IP address of your local machine and the new of the EB SEcurity Group that your EB environment is using.
+Now, we need to provide ingress access to our local machine and the EB Security Group. For this, you will require the IP address of your local machine and GroupID of the EB Security Group that your EB environment is using.
 
 For your IP address, you can go to a site such as [whatismyipaddress](https://whatismyipaddress.com/) and it will show it.
 
