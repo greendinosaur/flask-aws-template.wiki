@@ -9,4 +9,4 @@ This wiki covers:
 * How to [run it on AWS](Running-the-Flask-app-on-AWS)
 * using [CI/CD pipelines](CI-CD-with-CircleCI) within CircleCI to build, test and deploy the application
 
-To get started and run the application locally, follow the guidance on the main [README.md](https://github.com/greendinosaur/flask-aws-template/README.md).
+To get started and run the application locally, follow the guidance on the main [README.md](https://github.com/greendinosaur/flask-aws-template/blob/master/README.md).
