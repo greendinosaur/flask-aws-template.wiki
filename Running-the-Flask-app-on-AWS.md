@@ -76,7 +76,7 @@ eb health
 
 This will show the health of the new environment. All being well, it will show a Status of Ready and a Health of Green.
 
-Make a note of the `CNAME` of your application. This will be required if you set-up Auth0 as the authentication mechanism for your application.
+Make a note of the `CNAME` of your application. This is the URL for your application. It will likely contain the name of the application and the AWS region hosting the environment. This variable is required if you set-up Auth0 as the authentication mechanism for your application.
 
 Execute the following command to launch the URL for the environment in your default browser
 
@@ -84,7 +84,7 @@ Execute the following command to launch the URL for the environment in your defa
 eb open
 ```
 
-You should now see the default Flask app running successfully 😃 As the necessary environment variables to use Auth0 have not been set-up, you will not be able to login or register a new account just yet.
+You should now see the default Flask app running successfully on the CNAME URL 😃 As the necessary environment variables to use Auth0 have not been set-up, you will not be able to login or register a new account just yet.
 
 ## Set-up the database
 
@@ -96,12 +96,16 @@ Ensure the database is set-up first before continuing with this section. This is
 
 Follow the guidance inside the [Introduction to Auth0](authentication.md) to create an Auth0 account. 
 
-When you configure your application on the Auth0 website, make sure you add the CNAME of your Elastic Beanstalk environment to the callback URLs. You can do this in addition to the 127.0.0.1 as multiple callback domains are allowed.
+When you configure your application on the Auth0 website, make sure you add the CNAME of your Elastic Beanstalk environment to the callback URLs. You can do this in addition to the 127.0.0.1 as multiple callback domains are allowed. Add:
+1. <YOUR CNAME>/callback to Allowed Callback URLs e.g. `http://my-flask-aws-template.us-west-1.elasticbeanstalk.com/callback`
+2. <YOUR NAME>/welcome to Allowed Logout URLs e.g. `http://my-flask-aws-template.us-west-1.elasticbeanstalk.com/welcome`
 
-You then need to set the environment variables within your AWS environment. This can be done through the EB CLI
+Make a note of the Auth0 Client ID, Client Secret and Client Domain values.
+
+Now set the environment variables within your AWS environment. This can be done through the EB CLI. Note the https:// in front of the client domain value.
 
 ```commandline
-eb setenv AUTH0_CLIENT_ID=<YOUR_CLIENT_ID> AUTH0_SECRET_ID=<YOUR_SECRET_ID> AUTH0_CLIENT_DOMAIN=<YOUR_DOMAIN>
+eb setenv AUTH0_CLIENT_ID=<YOUR_CLIENT_ID> AUTH0_CLIENT_SECRET=<YOUR_SECRET_ID> AUTH0_CLIENT_DOMAIN=https://<YOUR_DOMAIN>
 ```
 
 This will cause the environment to restart. Now when you view the site via your browser by entering `eb open` on the command line, you will be taken to Auth0 for authentication when you select Log In or Register. The user details such as email address, username and date of last login are persisted to the `User` table in the MySQL database
