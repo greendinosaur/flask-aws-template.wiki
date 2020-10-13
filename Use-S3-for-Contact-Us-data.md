@@ -102,8 +102,19 @@ aws s3 ls s3://flask-template-contact-us
 ```
 You will see a single JSON file. This contains the details entered in the Contact Us form.
 
-## Secure the bucket
+To download this file locally in order to view it, enter the below and replace `<NAME OF FILE>` with the JSON filename output by the previous command:
 
 ```commandline
-aws s3api put-bucket-acl --bucket flask-template-contact-us --acl private
+aws s3api get-object --bucket flask-template-contact-us --key <NAME OF FILE> my_contact_us
+more my_contact_us
 ```
+
+You will see the details entered on the contact_us form.
+
+## Secure the bucket
+
+By default, whilst the bucket is public, all objects within the bucket are private and not accessible to all. The objects are only accessible to authorized AWS users and groups. This can be further customised via the AWS CLI or via the s3 management console.
+
+## Summary
+
+Well done ! Your Flask application is now writing Contact Us enquiries to S3. Now your userbase can easily get in touch with you.
