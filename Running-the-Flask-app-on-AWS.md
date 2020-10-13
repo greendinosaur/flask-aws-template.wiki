@@ -1,6 +1,11 @@
 # Running the app on AWS
 
-There are a few steps to perform in order to run the application on the AWS Elastic Beanstalk PaaS offering. These steps are described below.
+There are a few steps to perform in order to fully run the application on the AWS Elastic Beanstalk PaaS offering:
+1. Set-up Elastic Beanstalk
+2. Set-up the MySQL RDS Database
+3. Configure Auth0 and Elastic Beanstalk
+3. (Optional) Set-up a S3 bucket for storing Contact Us queries
+4. (Optional) Set-up a S3 bucket and CloudFront to act as a CDN
 
 ## Set-up Elastic Beanstalk
 
@@ -72,7 +77,13 @@ eb open
 
 You should now see the default Flask app running successfully 😃 As the necessary environment variables to use Auth0 have not been set-up, you will not be able to login or register a new account just yet.
 
-### Configure the application to use Auth0
+## Set-up the database
+
+Details on setting up the database are described [here](Set-up-RDS-Database-for-use-by-Elastic-Beanstalk)
+
+## Configure the Elastic Beanstalk environment to use Auth0
+
+Ensure the database is set-up first before continuing with this section. This is because some of the user account data is persisted to the database. Setting up the database will ensure this data is not lost each time you restart the environment.
 
 Follow the guidance inside the [Introduction to Auth0](authentication.md) to create an Auth0 account. 
 
@@ -84,18 +95,7 @@ You then need to set the environment variables within your AWS environment. This
 eb setenv AUTH0_CLIENT_ID=<YOUR_CLIENT_ID> AUTH0_SECRET_ID=<YOUR_SECRET_ID> AUTH0_CLIENT_DOMAIN=<YOUR_DOMAIN>
 ```
 
-This will cause the environment to restart. Now when you view the site via your browser by entering `eb open` on the command line, you will be taken to Auth0 for authentication when you select Log In or Register.
+This will cause the environment to restart. Now when you view the site via your browser by entering `eb open` on the command line, you will be taken to Auth0 for authentication when you select Log In or Register. The user details such as email address, username and date of last login are persisted to the `User` table in the MySQL database
 
-### Deploying application changes to Elastic Beanstalk
-You can deploy any application changes to Elastic Beanstalk using the EB CLI. By default, it deploys the latest version on the master branch in your git repo.
 
-Use the following to deploy changes. This will deploy to the environment created previously and restart it so the code changes take effect.
-
- ```commandline
-eb deploy
-```
-
-## Set-up the database
-
-Details on setting up the database are described [here](Set-up-RDS-Database-for-use-by-Elastic-Beanstalk)
 
