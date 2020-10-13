@@ -1,11 +1,22 @@
 # Running the app on AWS
 
-There are a few steps to perform in order to fully run the application on the AWS Elastic Beanstalk PaaS offering:
-1. Set-up Elastic Beanstalk
-2. Set-up the MySQL RDS Database
-3. Configure Auth0 and Elastic Beanstalk
-3. (Optional) Set-up a S3 bucket for storing Contact Us queries
-4. (Optional) Set-up a S3 bucket and CloudFront to act as a CDN
+There are a few steps to perform to run the Flask application on the AWS Elastic Beanstalk PaaS offering:
+1. Register for an AWS account and install some command line tools
+2. Set-up Elastic Beanstalk
+3. Set-up the MySQL RDS Database
+4. Configure Auth0 and Elastic Beanstalk
+5. (Optional) Set-up a S3 bucket for storing Contact Us queries
+6. (Optional) Set-up a S3 bucket and CloudFront to act as a CDN
+
+It can be run entirely on the AWS free-tier. Remember to terminate resources once you have finished using them. Otherwise, you may go over the Free tier limits and be charged.
+
+## Pre-requisites
+
+Ensure that you have registered for an AWS account and also installed the AWS CLI and the AWS EB CLI. These are command-line tools that help you configure your AWS environments via the command line.  
+
+* Register for an [AWS account](https://aws.amazon.com/account/)
+* Install and configure the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)
+* Install and configure the [EB CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
 
 ## Set-up Elastic Beanstalk
 
