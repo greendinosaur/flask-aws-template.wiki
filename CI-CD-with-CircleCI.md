@@ -4,7 +4,7 @@
 
 ## CircleCI pipeline
 
-The file [config.yml](https://github.com/greendinosaur/flask-aws-template/blob/master/.circleci/config.yml) contains the configuration of the CircleCI pipeline.
+The file [config.yml](../blob/master/.circleci/config.yml) contains the configuration of the CircleCI pipeline.
 
 There are two main jobs.
 
