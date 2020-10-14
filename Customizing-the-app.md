@@ -13,25 +13,25 @@ The application is developed using the Bootstrap framework so it is straightforw
 
 ### Stylesheets
 
-There are some simple stylesheets in the [css folder](../app/static/css) for some of the pages. These reference the images that are shown on the pages also.
+There are some simple stylesheets in the [css folder](../blob/master/app/static/css) for some of the pages. These reference the images that are shown on the pages also.
 
 You will see some of these stylesheets use different sized images dependent on the width of the browser viewing these pages. 
 
 ### Images and Icons
 
-These are contained in the [img](../app/static/img) folder. 
+These are contained in the [img](../blob/master/app/static/img) folder. 
 
 You will see the icon image, in particular, is available in many different sizes. This is to better support the PWA aspect of the site. The guidance for building a PWA application is to have different sized icons so the mobile device can show the correct sized icon depending on the user's mobile.
 
 ### Templates
 
-The templates used by Flask are within the [/app/templates](../app/templates) folder. These use the standard Jinja2 formatting language so can be readily changed.
+The templates used by Flask are within the [/app/templates](../blob/master/app/templates) folder. These use the standard Jinja2 formatting language so can be readily changed.
 
-The [base.html](/app/templates/base.html) is used as the basis for nearly all of the other templates. This contains extensive references to JS, CSS (including Bootstrap) files in its HEAD section. It contains a Navbar, placeholder for the content, and a Footer. You will likely want to change this page to better support your needs.
+The [base.html](../blob/master/app/templates/base.html) is used as the basis for nearly all of the other templates. This contains extensive references to JS, CSS (including Bootstrap) files in its HEAD section. It contains a Navbar, placeholder for the content, and a Footer. You will likely want to change this page to better support your needs.
 
 ## SEO Changes
 
-The [base.html](../app/templates/base.html) contains some code to provide to search engines and other sites when the website is referenced. 
+The [base.html](../blob/master/app/templates/base.html) contains some code to provide to search engines and other sites when the website is referenced. 
 
 The `og` meta tags are used by sites such as Facebook and Twitter when a tweet, for example, references the website. You will need to update these to reference your own imagery and text.
 
@@ -49,9 +49,9 @@ The `description` tag is used by search engines.
           content="Use this template as a starter for your own Flask based products hosted on AWS">
 ```
 
-There is also a [sitemap.xml](../app/static/sitemap.xml) that you can submit to search engines to help index your site. This will require updates to reference your website URL and pages you'd like to be indexed.
+There is also a [sitemap.xml](../blob/master/app/static/sitemap.xml) that you can submit to search engines to help index your site. This will require updates to reference your website URL and pages you'd like to be indexed.
 
-The [robots.txt](../app/static/robots.txt) file is used to list pages that shouldn't be indexed. This will also require updates.
+The [robots.txt](../blob/master/app/static/robots.txt) file is used to list pages that shouldn't be indexed. This will also require updates.
 
 ### References
 
@@ -63,14 +63,14 @@ Google provides some guidance on using the [sitemap.xml](https://support.google.
 ## PWA Changes
 
 The three key files used to ensure this application meets the PWA criteria are:
-- [service-worker.js](../app/static/service-worker.js) launches the PWA
-- [manifest.json](../app/static/manifest.json) defines the metadata for the PWA
-- [offline.html](../app/static/offline.html) defines the page shown when the user is offline.
-- [install.js](../app/static/js/install.js) contains code to install the application locally
+- [service-worker.js](../blob/master/app/static/service-worker.js) launches the PWA
+- [manifest.json](../blob/master/app/static/manifest.json) defines the metadata for the PWA
+- [offline.html](../blob/master/app/static/offline.html) defines the page shown when the user is offline.
+- [install.js](../blob/master/app/static/js/install.js) contains code to install the application locally
 
 Take a look at these and amend accordingly. You will need to update images and descriptions.
 
-An installation button is shown on the [welcome.html](../app/templates/welcome.html) page. The code to enable this is towards the bottom of the template.
+An installation button is shown on the [welcome.html](../blob/master/app/templates/welcome.html) page. The code to enable this is towards the bottom of the template.
 
 ```html
   <script src="{{ url_for('static', filename='js/install.js') }}"></script>
@@ -103,7 +103,7 @@ It's a standard Flask application so straightforward to add in additional featur
 
 ### Database changes
 
-The application uses SQLAlchemy, Alembic, and db-migrate to make it straightforward to add new tables and access these tables. [models.py](../app/models.py) defines the database. After making changes to the database, execute
+The application uses SQLAlchemy, Alembic, and db-migrate to make it straightforward to add new tables and access these tables. [models.py](../blob/master/app/models.py) defines the database. After making changes to the database, execute
 
 ```shell
 flask db migrate
