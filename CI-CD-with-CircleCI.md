@@ -22,7 +22,7 @@ This runs when a change is made to Master. It runs following completion of the b
 
 This job will deploy the application to AWS. It deploys all static content (images, javascript etc.) to an S3 bucket and the actual Flask application to an Elastic Beanstalk environment.
 
-There is a manual step required which requires a user to click Approve within the Hold step which authorizes the deployment to go ahead
+There is a manual step required which requires a user to click Approve within the Hold step which authorizes the deployment to go-ahead
 
 To configure this job, you will need to define some environment variables inside CircleCI. This is done inside a context called `AWS` within your CircleCI Organization.
 
@@ -42,7 +42,7 @@ In order to use these pipelines, you will need to:
 * add details of your Github account to CircleCI
 * setup a project within CircleCI that connects to your repo containing this Flask app
 * when setting up the project in CircleCI, tell it you already have a .circleci configuration file to use and do not use the default one that it proposes
-* If you'd like to automatically deploy your application to AWS then you will need to set-up the above mentioned environment variables.
+* If you'd like to automatically deploy your application to AWS then you will need to set-up the above-mentioned environment variables.
 
 CircleCI will build any changes committed to any branch or master.
 
