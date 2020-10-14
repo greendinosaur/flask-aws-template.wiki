@@ -9,7 +9,7 @@ The Flask application follows much of the best practice outlined in many places 
 
 ### Entry point
 
-[my_app.py](../blob/master/my_app.py) is the entry point of the application. This doesn't do much other than launch the application by executing `create_app` inside [__init__.py](../blob/master/app/__init__.py) in the main [app](../app) folder.
+[my_app.py](../blob/master/my_app.py) is the entry point of the application. This doesn't do much other than launch the application by executing `create_app` inside [__init__.py](../blob/master/app/__init__.py) in the main [app](../blob/master/app) folder.
 
 The application uses the [config.py](../blob/master/config.py) to hold the application's configuration. As can be seen, you can define different values for whether you want the application to be run in development, testing, staging, or production.
 
