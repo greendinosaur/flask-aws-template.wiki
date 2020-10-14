@@ -4,7 +4,7 @@
 
 ## CircleCI pipeline
 
-The file [config.yml](../.circleci/config.yml) contains the configuration of the CircleCI pipeline.
+The file [config.yml](../../.circleci/config.yml) contains the configuration of the CircleCI pipeline.
 
 There are two main jobs.
 
